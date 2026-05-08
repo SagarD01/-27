@@ -7,34 +7,59 @@ int main() {
 	SetConsoleOutputCP(65001);
 
 	srand(time(NULL));
-	
+
 	int menu;
-	int arr[3][4] = {
-		{rand() % 50,rand() % 50,rand() % 50,rand() % 50},
-		{rand() % 50,rand() % 50,rand() % 50,rand() % 50},
-		{rand() % 50,rand() % 50,rand() % 50,rand() % 50}
+	unsigned int arr[3][4] = {
+		{rand() % 50, rand() % 50, rand() % 50, rand() % 50},
+		{rand() % 50, rand() % 50, rand() % 50, rand() % 50},
+		{rand() % 50, rand() % 50,rand() % 50, rand() % 50}
 	};
-
-	for (int i = 0; i < 4; i++) {
-		for (int j = 0; j < 3; j++) {
-			if (arr[j] > arr[j + 1]) {
-				int buff = arr[j];
-
-				arr[j] = arr[j];
-				arr[j] = buff;
-			}
+	for (int i = 0; i < 3; i++) {
+		for (int j = 0; j < 4; j++) {
+			cout << arr[i][j]<<" ";
 		}
+		cout << endl;
 	}
 
-		cout << "[1]По убыванию"<<endl;
-		cout << "[2]По возрастонию"<<endl;
-		cout << "[+]Ввод:";
-		cin >> menu;
+	cout << endl;
+
+	cout << "[1]По убыванию" << endl;
+	cout << "[2]По возрастонию" << endl;
+	cout << "[+]Ввод:";
+	cin >> menu;
+	cout << endl;
 
 	switch (menu) {
-	case 1:
-		for (int i = 0; i < 4; i++) {
+
+	case 1:	//по убыванию
+
+		for (int i = 0; i < 10; i++) {
 			for (int y = 0; y < 4; y++) {
+				for (int x = 0; x < 4; x++) {
+					if (arr[y][x] < arr[y + 1][x]) {
+						int buff = arr[y][x];
+
+						arr[y][x] = arr[y + 1][x];
+						arr[y + 1][x] = buff;
+					}
+					if (arr[y][x] > arr[y][x + 1]) {
+						int buff = arr[y][x];
+						arr[y][x] = arr[y][x + 1];
+						arr[y][x + 1] = buff;
+					}
+					cout << arr[y][x] << " ";
+				}
+				cout << endl;
+			}
+			cout << endl;
+		}
+		break;
+
+
+	case 2:	//по возрастанию
+
+		for (int i = 0; i < 4; i++) {
+			for (int y = 0; y < 3; y++) {
 				for (int x = 0; x < 4; x++) {
 					if (arr[y][x] > arr[y + 1][x]) {
 						int buff = arr[y][x];
@@ -47,15 +72,14 @@ int main() {
 						arr[y][x] = arr[y][x + 1];
 						arr[y][x + 1] = buff;
 					}
-
+					cout << arr[y][x] << " ";
 				}
-
+				cout << endl;
 			}
-
+			cout << endl;
 		}
 		break;
-	case 2:
-		break;
+
 	}
-	
+
 }
